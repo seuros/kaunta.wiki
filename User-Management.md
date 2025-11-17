@@ -134,17 +134,17 @@ kaunta user delete kim --force
 
 ## Docker Usage
 
-When running in Docker, use `sh` instead of `bash` (Alpine Linux):
-
 ### Interactive
 
 ```bash
 # Standalone container
-docker exec -it kaunta-container sh -c "kaunta user create seuros"
+docker exec -it kaunta kaunta user create seuros
 
 # Docker Compose
-docker-compose exec kaunta sh -c "kaunta user create seuros"
+docker-compose exec kaunta kaunta user create seuros
 ```
+
+**Note:** No need for `sh -c` wrapper or `bash` - just run `kaunta` directly.
 
 ### Non-Interactive (Recommended for Docker)
 

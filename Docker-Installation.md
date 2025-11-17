@@ -46,10 +46,66 @@ docker run -d \
 ### 4. Verify Installation
 
 ```bash
-curl http://localhost:3000/health
+curl http://localhost:3000/up
 ```
 
-Should return: `{"status":"ok"}`
+Should return: `OK`
+
+### 5. Create First User
+
+**Important:** You must create a user before you can access the dashboard.
+
+```bash
+# ✅ RECOMMENDED - Direct command (tested and working)
+docker exec kaunta kaunta user create admin --password "ChangeMe123!" --name "Administrator"
+```
+
+**Verify user was created:**
+
+```bash
+docker exec kaunta kaunta user list
+```
+
+**Common Issues (from [Issue #53](https://github.com/seuros/kaunta/issues/53)):**
+
+- ❌ **`bash: not found`** - Alpine Linux doesn't have bash, only sh
+- ❌ **`the input device is not a TTY`** - Don't use `sh -c` with `-it` flag
+- ❌ **`kaunta: not found`** - Wrong container name, check with `docker ps`
+
+**What DOESN'T work:**
+
+```bash
+# ❌ WRONG - bash not available
+docker exec kaunta bash -c "kaunta user create admin"
+
+# ❌ WRONG - TTY issue with sh -c and -it
+docker exec -it kaunta sh -c "kaunta user create admin"
+```
+
+**What DOES work:**
+
+```bash
+# ✅ Direct command (best)
+docker exec kaunta kaunta user create admin --password "Pass123!" --name "Admin"
+
+# ✅ With sh -c (works but unnecessary)
+docker exec kaunta sh -c "kaunta user create admin --password 'Pass123!' --name 'Admin'"
+
+# ✅ List users
+docker exec kaunta kaunta user list
+```
+
+**Troubleshooting:**
+
+If you get "kaunta: not found", check your container name:
+
+```bash
+# List running containers
+docker ps
+
+# Use the actual container name
+docker exec <actual-container-name> kaunta user create admin --password "Pass123!" --name "Admin"
+```
 
 ## Docker Compose
 
@@ -89,6 +145,28 @@ Run with:
 ```bash
 docker-compose up -d
 ```
+
+### Verify and Create First User
+
+```bash
+# Check if running
+docker-compose ps
+
+# Verify health
+curl http://localhost:3000/up
+
+# ✅ Create first user (tested and working)
+docker-compose exec kaunta kaunta user create admin --password "ChangeMe123!" --name "Administrator"
+
+# Verify user was created
+docker-compose exec kaunta kaunta user list
+```
+
+**Important:** Use the direct command pattern shown above. Don't use `sh -c` or `bash` wrappers.
+
+**Access the dashboard:**
+
+Open `http://localhost:3000/login` and log in with your credentials.
 
 ## Environment Variables
 
