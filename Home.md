@@ -16,17 +16,17 @@
 
 Choose your installation method:
 
-1. **[[Hetzner Deployment]]** ⭐ **Recommended** - €4/month, automated setup
+1. **[[Hetzner Deployment]]** ⭐ **Recommended** - €3.49/month (CX23), best value
 2. **[[Binary Installation]]** - Manual installation on any Linux server
 3. **[[Docker Installation]]** - Containerized deployment
-4. **[[AWS Deployment]]** - Enterprise option (~$18/month)
+4. **[[AWS Deployment]]** - Enterprise option (~$15-20/month)
 
 After installation, follow the **[[Configuration]]** guide to set up your first website.
 
 ## 📚 Documentation
 
 ### Installation
-- [[Hetzner Deployment]] ⭐ Recommended (cheap & automated)
+- [[Hetzner Deployment]] ⭐ Recommended (€3.49/month, 4GB RAM)
 - [[Binary Installation]]
 - [[Docker Installation]]
 - [[AWS Deployment]]
@@ -51,11 +51,14 @@ After installation, follow the **[[Configuration]]** guide to set up your first 
 
 ## 💰 Cost Comparison
 
-| Provider | Instance | Monthly Cost | Use Case |
-|----------|----------|--------------|----------|
-| **Hetzner** ⭐ | CPX11 | **€4** | Recommended for most users |
-| AWS | t3.small | $18 | Enterprise/existing AWS infra |
-| DigitalOcean | Basic | $6 | Alternative cloud option |
+| Provider | Instance | RAM | Monthly Cost | Use Case |
+|----------|----------|-----|--------------|----------|
+| **Hetzner** ⭐ | CX23 | 4 GB | **€3.49** | **Recommended** - Best value |
+| Hetzner | CPX11 | 2 GB | €4.49 | Need dedicated vCPU |
+| AWS | t3.small | 2 GB | $15-20 | Enterprise/AWS infra |
+| DigitalOcean | Basic | 2 GB | $6 | Alternative option |
+
+**Pro tip:** Disable IPv4 + use Cloudflare proxy for even lower cost!
 
 ## 🔗 Links
 
