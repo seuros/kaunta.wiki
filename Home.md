@@ -23,6 +23,18 @@ Choose your installation method:
 
 After installation, follow the **[[Configuration]]** guide to set up your first website.
 
+## 🔄 Migrating from Umami?
+
+**Kaunta uses the exact same database schema as Umami** - just point Kaunta to your existing Umami database and you're done. No migration scripts, no data loss, no downtime.
+
+- **96% less memory** (7.9 MB vs 189 MB)
+- **92% smaller image** (42 MB vs 533 MB)
+- **Zero data loss** - Same PostgreSQL schema
+
+See **[[Migrating from Umami]]** for the simple 10-minute migration guide.
+
+Read the story: [How Kaunta Murdered React](https://derails.dev/blog/kaunta-murdered-react/)
+
 ## 📚 Documentation
 
 ### Installation
@@ -30,6 +42,7 @@ After installation, follow the **[[Configuration]]** guide to set up your first 
 - [[Binary Installation]]
 - [[Docker Installation]]
 - [[AWS Deployment]]
+- [[Migrating from Umami]] - Switch from Umami in 10 minutes
 - [[Building from Source]]
 
 ### Configuration & Usage

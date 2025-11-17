@@ -8,6 +8,7 @@
 - [[Binary Installation]]
 - [[Docker Installation]]
 - [[AWS Deployment]]
+- [[Migrating from Umami]] 🔄
 
 ---
 
