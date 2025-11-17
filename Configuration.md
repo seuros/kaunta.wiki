@@ -24,8 +24,8 @@ Kaunta is configured via environment variables:
 
 ### PostgreSQL Configuration
 
-Minimum requirements:
-- PostgreSQL 13+ (17 recommended)
+Requirements:
+- PostgreSQL 17+ (18 recommended)
 - Connection via TCP or Unix socket
 - SSL optional but recommended for remote connections
 

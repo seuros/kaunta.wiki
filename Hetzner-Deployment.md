@@ -463,19 +463,23 @@ Cloudflare automatically provides IPv4 access for users!
 | Item | Cost |
 |------|------|
 | CX23 Server | €3.49/month |
-| IPv4 address | Included |
+| Primary IPv4 | **+€0.50/month** |
+| IPv6 | Free |
 | Snapshot (optional) | €0.50/month |
-| **Total** | **€3.99/month** |
+| **Total** | **€3.99-4.49/month** |
 
 ### Option 2: IPv6-only + Cloudflare ⭐ Maximum Savings
 
 | Item | Cost |
 |------|------|
 | CX23 Server | €3.49/month |
-| IPv4 address | €0 (disabled) |
-| Cloudflare | €0 (free tier) |
+| Primary IPv4 | **€0** (disabled, save €0.50!) |
+| IPv6 | Free |
+| Cloudflare proxy | €0 (free tier) |
 | Snapshot (optional) | €0.50/month |
 | **Total** | **€3.49-3.99/month** |
+
+**💰 Savings: €6/year** by going IPv6-only + Cloudflare!
 
 **vs AWS**: Save **$11-16/month** (76-82% cheaper)
 
@@ -506,7 +510,7 @@ journalctl -u kaunta -f
 tail -f /var/log/nginx/access.log
 
 # PostgreSQL logs
-tail -f /var/log/postgresql/postgresql-17-main.log
+tail -f /var/log/postgresql/postgresql-18-main.log
 ```
 
 ### Backups

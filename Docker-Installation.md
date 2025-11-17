@@ -28,7 +28,7 @@ docker run -d \
   -e POSTGRES_PASSWORD=your_secure_password \
   -e POSTGRES_DB=kaunta \
   -v kaunta-data:/var/lib/postgresql/data \
-  postgres:17-alpine
+  postgres:18-alpine
 ```
 
 ### 3. Run Kaunta
@@ -60,7 +60,7 @@ version: '3.8'
 
 services:
   postgres:
-    image: postgres:17-alpine
+    image: postgres:18-alpine
     environment:
       POSTGRES_USER: kaunta
       POSTGRES_PASSWORD: your_secure_password

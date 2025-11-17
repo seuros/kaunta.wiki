@@ -5,7 +5,7 @@ Install Kaunta directly on your Linux server using the official installation scr
 ## Prerequisites
 
 - **OS**: Linux (Ubuntu 24.04+ recommended)
-- **Database**: PostgreSQL 13+ (17 recommended)
+- **Database**: PostgreSQL 17+ (18 recommended)
 - **RAM**: 512MB minimum
 - **Access**: Root or sudo privileges
 
@@ -33,7 +33,7 @@ sudo apt update
 sudo apt install -y postgresql nginx certbot python3-certbot-nginx curl
 ```
 
-### 2. Install PostgreSQL 17 (Recommended)
+### 2. Install PostgreSQL 18 (Recommended)
 
 ```bash
 # Add PostgreSQL repository
@@ -44,7 +44,7 @@ echo "deb [signed-by=/usr/share/keyrings/postgresql-archive-keyring.gpg] http://
   sudo tee /etc/apt/sources.list.d/pgdg.list
 
 sudo apt update
-sudo apt install -y postgresql-17
+sudo apt install -y postgresql-18
 ```
 
 ### 3. Configure Database
