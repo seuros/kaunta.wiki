@@ -284,8 +284,8 @@ EOF
 ```bash
 # Create user
 useradd --system --create-home --shell /bin/bash kaunta
-mkdir -p /var/lib/kaunta /home/kaunta/.kaunta
-chown -R kaunta:kaunta /var/lib/kaunta /home/kaunta/.kaunta
+mkdir -p /var/lib/kaunta /home/kaunta/.config/kaunta
+chown -R kaunta:kaunta /var/lib/kaunta /home/kaunta/.config
 
 # Create config
 cat > /var/lib/kaunta/kaunta.toml <<EOF
@@ -295,9 +295,9 @@ data_dir = "/var/lib/kaunta"
 secure_cookies = true
 EOF
 
-# Copy for CLI
-cp /var/lib/kaunta/kaunta.toml /home/kaunta/.kaunta/kaunta.toml
-chown kaunta:kaunta /home/kaunta/.kaunta/kaunta.toml
+# Copy for CLI (XDG compliant)
+cp /var/lib/kaunta/kaunta.toml /home/kaunta/.config/kaunta/kaunta.toml
+chown kaunta:kaunta /home/kaunta/.config/kaunta/kaunta.toml
 ```
 
 ### 6. Create Systemd Service

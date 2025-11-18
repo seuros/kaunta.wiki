@@ -4,7 +4,7 @@ Kaunta uses **CLI-based user management**. There is no web registration - all us
 
 ## Prerequisites
 
-If you have a config file (`kaunta.toml` in current directory or `~/.kaunta/kaunta.toml`), the CLI will automatically use those settings. Otherwise, use the `--database-url` flag or set `DATABASE_URL` environment variable.
+If you have a config file (`kaunta.toml` in current directory or `~/.config/kaunta/kaunta.toml`), the CLI will automatically use those settings. Otherwise, use the `--database-url` flag or set `DATABASE_URL` environment variable.
 
 ## Create a User
 
@@ -264,7 +264,7 @@ Check your database configuration:
 psql "postgresql://kaunta:password@localhost:5432/kaunta" -c "SELECT version();"
 
 # Verify config file
-cat ~/.kaunta/kaunta.toml
+cat ~/.config/kaunta/kaunta.toml
 
 # Or check environment variable
 echo $DATABASE_URL

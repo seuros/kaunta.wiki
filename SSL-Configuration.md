@@ -116,7 +116,7 @@ Follow the prompts:
 Edit Kaunta config:
 
 ```toml
-# /var/lib/kaunta/kaunta.toml or ~/.kaunta/kaunta.toml
+# /etc/kaunta/kaunta.toml or ~/.config/kaunta/kaunta.toml
 secure_cookies = true
 ```
 

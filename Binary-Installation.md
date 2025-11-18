@@ -68,8 +68,8 @@ sudo -u postgres psql -d kaunta -c "GRANT ALL ON SCHEMA public TO kaunta;"
 sudo useradd --system --create-home --shell /bin/bash kaunta
 
 # Create directories
-sudo mkdir -p /var/lib/kaunta /home/kaunta/.kaunta
-sudo chown -R kaunta:kaunta /var/lib/kaunta /home/kaunta/.kaunta
+sudo mkdir -p /var/lib/kaunta /home/kaunta/.config/kaunta
+sudo chown -R kaunta:kaunta /var/lib/kaunta /home/kaunta/.config
 ```
 
 ### 5. Install Kaunta Binary
@@ -94,11 +94,11 @@ data_dir = "/var/lib/kaunta"
 secure_cookies = true
 ```
 
-Copy for CLI access:
+Copy for CLI access (XDG compliant):
 
 ```bash
-sudo cp /var/lib/kaunta/kaunta.toml /home/kaunta/.kaunta/kaunta.toml
-sudo chown kaunta:kaunta /home/kaunta/.kaunta/kaunta.toml
+sudo cp /var/lib/kaunta/kaunta.toml /home/kaunta/.config/kaunta/kaunta.toml
+sudo chown kaunta:kaunta /home/kaunta/.config/kaunta/kaunta.toml
 ```
 
 ### 7. Create Systemd Service
@@ -199,7 +199,7 @@ sudo nginx -t && sudo systemctl reload nginx
 |------|------|
 | Binary | `/usr/local/bin/kaunta` |
 | Service Config | `/var/lib/kaunta/kaunta.toml` |
-| CLI Config | `/home/kaunta/.kaunta/kaunta.toml` |
+| CLI Config (XDG) | `/home/kaunta/.config/kaunta/kaunta.toml` |
 | Working Directory | `/var/lib/kaunta` |
 | Data Directory | `/var/lib/kaunta` |
 | Systemd Service | `/etc/systemd/system/kaunta.service` |
@@ -271,11 +271,11 @@ sudo -u postgres psql -c "\du kaunta"
 ### Can't create users/websites
 
 ```bash
-# Ensure CLI config exists
-ls -la /home/kaunta/.kaunta/kaunta.toml
+# Ensure CLI config exists (XDG path)
+ls -la /home/kaunta/.config/kaunta/kaunta.toml
 
 # Check permissions
-sudo chown kaunta:kaunta /home/kaunta/.kaunta/kaunta.toml
+sudo chown kaunta:kaunta /home/kaunta/.config/kaunta/kaunta.toml
 
 # Run as kaunta user
 sudo -u kaunta kaunta user list

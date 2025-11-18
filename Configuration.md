@@ -1,10 +1,76 @@
 # Configuration
 
-Configure Kaunta after installation.
+Configure Kaunta after installation using TOML config files or environment variables.
+
+## Configuration Methods
+
+Kaunta supports multiple configuration methods in priority order:
+
+1. **Command-line flags** (highest priority)
+2. **Config file** (`kaunta.toml`)
+3. **Environment variables** (lowest priority)
+
+## Config File (Recommended)
+
+Kaunta uses TOML format and follows the XDG Base Directory specification.
+
+### Config File Locations
+
+Kaunta searches for `kaunta.toml` in:
+
+1. **Current directory**: `./kaunta.toml`
+2. **XDG config directory**: `$XDG_CONFIG_HOME/kaunta/kaunta.toml`
+   - Default: `~/.config/kaunta/kaunta.toml`
+
+### Create Config File
+
+```bash
+# Create XDG config directory (user-specific)
+mkdir -p ~/.config/kaunta
+
+# Create config file
+cat > ~/.config/kaunta/kaunta.toml <<EOF
+database_url = "postgresql://kaunta:password@localhost:5432/kaunta"
+port = "3000"
+data_dir = "./data"
+secure_cookies = true
+trusted_origins = "localhost,example.com"
+EOF
+```
+
+### Config File Options
+
+```toml
+# Required
+database_url = "postgresql://kaunta:password@localhost:5432/kaunta"
+
+# Optional
+port = "3000"                        # HTTP port (default: 3000)
+data_dir = "./data"                  # Data directory (default: ./data)
+secure_cookies = true                # Use secure cookies (default: true)
+trusted_origins = "localhost,example.com"  # Comma-separated list of trusted domains
+```
+
+### System-Wide vs User Config
+
+**User-specific** (recommended for development):
+```bash
+~/.config/kaunta/kaunta.toml
+```
+
+**System-wide** (for production with systemd):
+```bash
+/etc/kaunta/kaunta.toml  # Not XDG, but common for system services
+```
+
+Or use the current directory where Kaunta runs:
+```bash
+/opt/kaunta/kaunta.toml
+```
 
 ## Environment Variables
 
-Kaunta is configured via environment variables:
+Alternative to config file. Environment variables have lower priority than config files.
 
 ### Required
 
@@ -17,8 +83,10 @@ Kaunta is configured via environment variables:
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `PORT` | `3000` | Application HTTP port |
+| `DATA_DIR` | `./data` | Data directory path |
+| `SECURE_COOKIES` | `true` | Use secure cookies (set `false` for HTTP-only dev) |
+| `TRUSTED_ORIGINS` | `localhost` | Comma-separated list of trusted domains |
 | `GEOIP_DB_PATH` | `./GeoLite2-City.mmdb` | Path to MaxMind GeoIP database |
-| `LOG_LEVEL` | `info` | Logging level (debug, info, warn, error) |
 
 ## Database Setup
 
